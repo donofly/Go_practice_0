@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  # PostgreSQL
+  postgres_db:
+    image: postgres:15-alpine
+    container_name: strategy_postgres
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: strategy_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+  #  Go 後端
+  backend:
+    build:
+      context: ./backend
+    container_name: strategy_backend
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+      - DB_DSN=postgres://app:app@postgres_db:5432/strategy_db?sslmode=disable
+      - JWT_SECRET=stranity_default_secret_key_2026
+    depends_on:
+      - postgres_db
+    restart: always
+
+  # React 前端
+  frontend:
+    build:
+      context: ./frontend
+    container_name: strategy_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: always
+
+volumes:
+  pgdata:
+  
