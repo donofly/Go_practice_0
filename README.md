@@ -16,10 +16,13 @@
 ```powershell
 
 git clone https://github.com/donofly/Go_practice_0.git
+
 docker compose up --build
 
 # seed 測試資料
 Invoke-RestMethod -Uri "http://localhost:8080/api/v1/auth/register" -Method Post -ContentType "application/json" -Body '{"email":"demo@example.com","password":"demo1234"}'
+# 登入帳號：demo@example.com
+# 登入密碼：demo1234
 
 進入 http://localhost:5173
 ```
