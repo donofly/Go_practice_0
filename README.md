@@ -14,6 +14,8 @@
 請確保本地已安裝 **Docker** 與 **Docker Desktop**，並於專案總目錄下執行：
 
 ```powershell
+
+git clone https://github.com/donofly/Go_practice_0.git
 docker compose up --build
 
 # seed 測試資料
